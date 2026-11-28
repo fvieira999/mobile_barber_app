@@ -45,13 +45,13 @@ Uma app Android, 100% gratuita e offline, onde o barbeiro regista cada serviço 
 
 ## Fases
 
-### [~] Fase 1 – Preparação do ambiente
+### [x] Fase 1 – Preparação do ambiente (1.6 pendente — só necessária na fase 6)
 Resultado: todas as ferramentas instaladas no WSL. Concluída quando: `bash scripts/check-env.sh` mostra tudo OK.
 - [x] **1.1** [agent] Commit inicial do plano e `.gitignore`
-- [ ] **1.2** [agent] Node 22 LTS instalado via nvm
-- [ ] **1.3** [agent] JDK 17 (Temurin) instalado via sdkman, sem mudar o default
-- [ ] **1.4** [agent] Android SDK command-line tools + platform-tools em `~/Android/Sdk`, licenças aceites
-- [ ] **1.5** [agent] `scripts/env.sh` e `scripts/check-env.sh` criados e a passar; commit
+- [x] **1.2** [agent] Node 22 LTS instalado via nvm
+- [x] **1.3** [agent] JDK 17 (Temurin) instalado via sdkman, sem mudar o default
+- [x] **1.4** [agent] Android SDK command-line tools + platform-tools em `~/Android/Sdk`, licenças aceites
+- [x] **1.5** [agent] `scripts/env.sh` e `scripts/check-env.sh` criados e a passar; commit
 - [ ] **1.6** [human] Instalar Android Studio no Windows e criar um emulador (pode ser feito em paralelo; só é preciso na fase 6)
 
 ### Fase 2 – Esqueleto do projeto
@@ -122,3 +122,4 @@ Regra: só se faz commit com `npm run verify` verde (a partir da fase 2). Cada f
 ## Log
 - (2026-11-28) Plano criado.
 - (2026-11-28) Plano aprovado pelo utilizador; início da fase 1.
+- (2026-11-28) Fase 1 concluída (exceto 1.6, humana): Node v22.23.5, npm 10.9.9, JDK 17.0.21.1+2-tem (default sdkman continua 24.0.2-oracle), Android SDK (platform-tools r37.0.3, build-tools 35.0.0, platform 35). `check-env.sh` → exit 0.

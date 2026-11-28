@@ -34,36 +34,36 @@ Verificar: `command -v curl unzip git && ls ~/.sdkman/bin/sdkman-init.sh` → 4 
   ```
   Verify: `git log --oneline -1` → `docs: add phased plan 001`.
 
-### [ ] 1.2 – Node 22 LTS instalado via nvm
-- [ ] **1.2.1** Instalar nvm (instala em `~/.nvm` e acrescenta 3 linhas ao `~/.bashrc`):
+### [x] 1.2 – Node 22 LTS instalado via nvm
+- [x] **1.2.1** Instalar nvm (instala em `~/.nvm` e acrescenta 3 linhas ao `~/.bashrc`):
   ```bash
   curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | bash
   ```
   (unverified: versão v0.40.3 — se o URL der 404, ver a versão mais recente em https://github.com/nvm-sh/nvm/releases e usar essa.)
   Verify: `source ~/.nvm/nvm.sh && nvm --version` → `0.40.x`.
-- [ ] **1.2.2** Instalar Node 22:
+- [x] **1.2.2** Instalar Node 22:
   ```bash
   source ~/.nvm/nvm.sh && nvm install 22 && nvm alias default 22
   ```
   Verify: `source ~/.nvm/nvm.sh && node -v && npm -v` → `v22.x.x` e `10.x` ou superior.
   Se falhar: parar e reportar o erro.
-- [ ] **1.2.3** Criar `.nvmrc` na raiz do repositório com o conteúdo `22` (uma linha).
+- [x] **1.2.3** Criar `.nvmrc` na raiz do repositório com o conteúdo `22` (uma linha).
 
-### [ ] 1.3 – JDK 17 (Temurin) instalado via sdkman, sem mudar o default
-- [ ] **1.3.1** Descobrir o identificador:
+### [x] 1.3 – JDK 17 (Temurin) instalado via sdkman, sem mudar o default
+- [x] **1.3.1** Descobrir o identificador:
   ```bash
-  source ~/.sdkman/bin/sdkman-init.sh && sdk list java | grep -oE '17\.0\.[0-9]+-tem' | sort -V | tail -1
+  source ~/.sdkman/bin/sdkman-init.sh && PAGER=cat sdk list java | grep -oE '17\.[0-9.]+(\+[0-9]+)?-tem' | sort -V | tail -1
   ```
-  Expect: algo como `17.0.15-tem`. Guardar como `<JDK17>`.
-- [ ] **1.3.2** Instalar SEM tornar default (responder `n` à pergunta):
+  Expect: algo como `17.0.21.1+2-tem` (o sdkman passou a incluir `+build` no id; instalado em 2026-11-28). Guardar como `<JDK17>`.
+- [x] **1.3.2** Instalar SEM tornar default (responder `n` à pergunta):
   ```bash
   source ~/.sdkman/bin/sdkman-init.sh && echo n | sdk install java <JDK17>
   ```
   Verify: `ls -d ~/.sdkman/candidates/java/17.*-tem && ~/.sdkman/candidates/java/17.*-tem/bin/java -version 2>&1 | head -1` → `openjdk version "17.0.x"`; e `readlink ~/.sdkman/candidates/java/current` continua a apontar para `24.0.2-oracle`.
   Se o default tiver mudado para 17: `sdk default java 24.0.2-oracle` e reportar.
 
-### [ ] 1.4 – Android SDK command-line tools + platform-tools
-- [ ] **1.4.1** Descarregar e extrair para `~/Android/Sdk/cmdline-tools/latest`:
+### [x] 1.4 – Android SDK command-line tools + platform-tools
+- [x] **1.4.1** Descarregar e extrair para `~/Android/Sdk/cmdline-tools/latest`:
   ```bash
   mkdir -p ~/Android/Sdk/cmdline-tools ~/Android/.download && cd ~/Android/.download \
   && curl -fLo cmdline-tools.zip https://dl.google.com/android/repository/commandlinetools-linux-13114758_latest.zip \
@@ -72,7 +72,7 @@ Verificar: `command -v curl unzip git && ls ~/.sdkman/bin/sdkman-init.sh` → 4 
   ```
   (unverified: número de build 13114758 — se der 404, obter o link "Command line tools only → Linux" em https://developer.android.com/studio e usar esse.)
   Verify: `ls ~/Android/Sdk/cmdline-tools/latest/bin/sdkmanager` → existe.
-- [ ] **1.4.2** Aceitar licenças e instalar pacotes base (usar JDK 17):
+- [x] **1.4.2** Aceitar licenças e instalar pacotes base (usar JDK 17):
   ```bash
   export JAVA_HOME=$(ls -d ~/.sdkman/candidates/java/17.*-tem | head -1) ANDROID_HOME=~/Android/Sdk \
   && yes | ~/Android/Sdk/cmdline-tools/latest/bin/sdkmanager --licenses > /dev/null \
@@ -81,8 +81,8 @@ Verificar: `command -v curl unzip git && ls ~/.sdkman/bin/sdkman-init.sh` → 4 
   Verify: `ls ~/Android/Sdk/platform-tools/adb ~/Android/Sdk/build-tools/35.0.0/apksigner` → ambos existem.
   Nota: o Gradle descarrega no 1.º build as versões exatas de platform/build-tools/NDK que o Expo pedir (as licenças já estão aceites). `build-tools;35.0.0` serve para o `apksigner` da fase 7.
 
-### [ ] 1.5 – `scripts/env.sh` e `scripts/check-env.sh`; commit
-- [ ] **1.5.1** Criar `scripts/env.sh`:
+### [x] 1.5 – `scripts/env.sh` e `scripts/check-env.sh`; commit
+- [x] **1.5.1** Criar `scripts/env.sh`:
   ```bash
   # Usage: source scripts/env.sh   (não executar diretamente)
   export NVM_DIR="$HOME/.nvm"
@@ -97,7 +97,7 @@ Verificar: `command -v curl unzip git && ls ~/.sdkman/bin/sdkman-init.sh` → 4 
   # Windows adb (emulador do Android Studio no Windows)
   export WIN_ADB="/mnt/c/Users/fmvca/AppData/Local/Android/Sdk/platform-tools/adb.exe"
   ```
-- [ ] **1.5.2** Criar `scripts/check-env.sh` (executável, `chmod +x`):
+- [x] **1.5.2** Criar `scripts/check-env.sh` (executável, `chmod +x`):
   ```bash
   #!/usr/bin/env bash
   set -u
@@ -117,7 +117,7 @@ Verificar: `command -v curl unzip git && ls ~/.sdkman/bin/sdkman-init.sh` → 4 
   ```
   Verify: `bash scripts/check-env.sh` → 6 linhas `OK` (e `WARN` para adb.exe se o Android Studio ainda não estiver instalado); exit code 0.
   Se algum `FAIL`: voltar ao passo correspondente (1.2–1.4).
-- [ ] **1.5.3** Commit:
+- [x] **1.5.3** Commit:
   ```bash
   git add .nvmrc scripts .plans && git commit -m "chore: add dev environment scripts" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
   ```

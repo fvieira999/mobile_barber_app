@@ -1,9 +1,9 @@
 # 001 – Guia de implementação
 
 ## Handoff
-> Posição atual: não iniciado  ·  Próximo: passo 1.1.1 (em `02-implementation/phase-1.md`)
-> Última sessão: –
-> Bloqueios: nenhum
+> Posição atual: fase 1 concluída (1.6 [human] pendente)  ·  Próximo: passo 2.1.1 (em `02-implementation/phase-2.md`)
+> Última sessão: 2026-11-28 — ambiente instalado (nvm/Node 22, JDK 17 Temurin, Android SDK), scripts `env.sh`/`check-env.sh`, 2 commits.
+> Bloqueios: nenhum. 1.6 (Android Studio no Windows) só é necessária antes da fase 6.
 
 ## Contexto para o executor
 - **Projeto:** app Android (Expo + React Native + TypeScript) para um barbeiro registar serviços (Cabelo / Barba / Cabelo + Barba) e ver uma dashboard com totais, gráficos de barras e observações. Dados em SQLite local (`expo-sqlite`). Totalmente gratuito e offline.
@@ -40,3 +40,4 @@
 
 ## Session log
 - (2026-11-28) Plano criado; nada implementado.
+- (2026-11-28) Fase 1: 1.1–1.5 feitas. Ficheiros: `.gitignore`, `.nvmrc`, `scripts/env.sh`, `scripts/check-env.sh`; fora do repo: `~/.nvm` (+3 linhas no `~/.bashrc` pelo instalador do nvm), `~/.sdkman/candidates/java/17.0.21.1+2-tem`, `~/Android/Sdk`. Verificação: `bash scripts/check-env.sh` → 6× OK + WARN adb.exe, exit 0. Desvios: (a) `nvm install` dentro de um pipe não altera o PATH — verificar em comando separado; (b) ids do sdkman agora têm `+build` (`17.0.21.1+2-tem`) — regex do passo 1.3.1 corrigida.
