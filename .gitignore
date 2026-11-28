@@ -1,0 +1,20 @@
+# dependencies
+node_modules/
+# Expo / native (gerado por expo prebuild)
+.expo/
+android/
+ios/
+dist/
+web-build/
+# builds e chaves
+*.apk
+*.aab
+*.jks
+*.keystore
+!debug.keystore
+keystore.properties
+# misc
+.DS_Store
+*.log
+coverage/
+.env*
