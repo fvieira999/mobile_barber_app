@@ -4,6 +4,13 @@ Prerequisitos: fase 3 concluída; `npm run verify` verde.
 Todos os comandos: `cd /home/kiko/personal_projects/mobile_barber_app && source scripts/env.sh && <comando>`.
 Regras: todo o texto visível em português de Portugal. Sem bibliotecas novas. Os ecrãs obtêm dados SÓ via `useSales()`. Usar `react-native-safe-area-context` apenas se já vier no template; caso contrário, `paddingTop: StatusBar.currentHeight` no `AppShell`.
 
+## Nota (fase 2, 2026-11-28): Testing Library 14
+Foi instalada a `@testing-library/react-native` 14.1.0 (com `test-renderer`; NÃO usar `react-test-renderer`).
+Nesta versão `render`, `rerender`, `unmount` e `fireEvent` / `fireEvent.press` / `fireEvent.changeText` são **assíncronos**:
+usar sempre `await renderWithSales(...)` e `await fireEvent.press(...)`. No teste do duplo toque, disparar os dois
+`press` sem esperar entre eles: `await Promise.all([fireEvent.press(btn), fireEvent.press(btn)])`.
+O `tsconfig.json` tem `"types": ["jest"]` (TypeScript 6 não inclui tipos globais automaticamente).
+
 ## testIDs (fixos — usados em testes UI e na checklist E2E)
 | testID | Elemento |
 |---|---|

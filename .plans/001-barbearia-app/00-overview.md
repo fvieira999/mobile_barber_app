@@ -42,6 +42,8 @@ Uma app Android, 100% gratuita e offline, onde o barbeiro regista cada serviço 
 
 ## Questões em aberto
 - Nenhuma bloqueante. (Futuro: backup/exportação dos dados — desinstalar a app apaga os dados.)
+- (2026-11-28, não bloqueante) O `prebuild` avisa que `userInterfaceStyle: light` só tem efeito no Android com `expo-system-ui` (não listado no plano; não instalado). Opções: (a) deixar assim, os ecrãs usam cores explícitas — validar na fase 6 com o telemóvel em modo escuro (recomendado); (b) instalar `expo-system-ui`.
+- (2026-11-28, não bloqueante) O APK do template pede `INTERNET`, `SYSTEM_ALERT_WINDOW`, `VIBRATE` e armazenamento (≤ API 32), que a app não precisa. Opções: (a) deixar; (b) remover com `android.blockedPermissions` em `app.json` antes do E2E (recomendado, mudança pequena).
 
 ## Fases
 
@@ -54,11 +56,11 @@ Resultado: todas as ferramentas instaladas no WSL. Concluída quando: `bash scri
 - [x] **1.5** [agent] `scripts/env.sh` e `scripts/check-env.sh` criados e a passar; commit
 - [ ] **1.6** [human] Instalar Android Studio no Windows e criar um emulador (pode ser feito em paralelo; só é preciso na fase 6)
 
-### Fase 2 – Esqueleto do projeto
+### [x] Fase 2 – Esqueleto do projeto
 Resultado: app Expo vazia que compila para APK e corre testes. Concluída quando: `npm test`, `npm run typecheck` passam e `assembleRelease` gera um APK.
-- [ ] **2.1** [agent] Projeto Expo TypeScript criado na raiz do repositório
-- [ ] **2.2** [agent] Jest (jest-expo), Testing Library e scripts `test`/`typecheck`/`lint` configurados, com teste de fumo
-- [ ] **2.3** [agent] Primeiro build Android local (`prebuild` + `assembleRelease`) bem-sucedido; commit
+- [x] **2.1** [agent] Projeto Expo TypeScript criado na raiz do repositório
+- [x] **2.2** [agent] Jest (jest-expo), Testing Library e scripts `test`/`typecheck`/`lint` configurados, com teste de fumo
+- [x] **2.3** [agent] Primeiro build Android local (`prebuild` + `assembleRelease`) bem-sucedido; commit
 
 ### Fase 3 – Domínio e base de dados
 Resultado: toda a lógica de negócio testada. Concluída quando: todos os testes de `tests/unit` e `tests/db` passam.
@@ -123,3 +125,4 @@ Regra: só se faz commit com `npm run verify` verde (a partir da fase 2). Cada f
 - (2026-11-28) Plano criado.
 - (2026-11-28) Plano aprovado pelo utilizador; início da fase 1.
 - (2026-11-28) Fase 1 concluída (exceto 1.6, humana): Node v22.23.5, npm 10.9.9, JDK 17.0.21.1+2-tem (default sdkman continua 24.0.2-oracle), Android SDK (platform-tools r37.0.3, build-tools 35.0.0, platform 35). `check-env.sh` → exit 0.
+- (2026-11-28) Fase 2 concluída: Expo 58.1.22, RN 0.88.1, `npm run verify` verde (1 teste), APK release de 70 MB (minSdk 24, targetSdk 36).

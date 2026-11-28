@@ -1,9 +1,9 @@
 # 001 – Guia de implementação
 
 ## Handoff
-> Posição atual: fase 1 concluída (1.6 [human] pendente)  ·  Próximo: passo 2.1.1 (em `02-implementation/phase-2.md`)
-> Última sessão: 2026-11-28 — ambiente instalado (nvm/Node 22, JDK 17 Temurin, Android SDK), scripts `env.sh`/`check-env.sh`, 2 commits.
-> Bloqueios: nenhum. 1.6 (Android Studio no Windows) só é necessária antes da fase 6.
+> Posição atual: fases 1 e 2 concluídas (1.6 [human] adiada pelo utilizador)  ·  Próximo: passo 3.1.1 (em `02-implementation/phase-3.md`)
+> Última sessão: 2026-11-28 — fase 2: esqueleto Expo, Jest/lint, primeiro APK release, commit.
+> Bloqueios: nenhum. 1.6 só é necessária antes da fase 6.
 
 ## Contexto para o executor
 - **Projeto:** app Android (Expo + React Native + TypeScript) para um barbeiro registar serviços (Cabelo / Barba / Cabelo + Barba) e ver uma dashboard com totais, gráficos de barras e observações. Dados em SQLite local (`expo-sqlite`). Totalmente gratuito e offline.
@@ -13,7 +13,7 @@
 - **Compilar APK:** `bash scripts/build-apk.sh` → `dist/barbearia-release.apk` (a partir da fase 5).
 - **Convenções:** código, nomes de ficheiros e identificadores em inglês; TODO o texto visível ao utilizador em português de Portugal. Valores em cêntimos inteiros, datas em epoch ms. A UI nunca escreve SQL. Sem `Intl`/`toLocaleString` (formatar à mão). Componentes funcionais com hooks, `StyleSheet.create`.
 - **Pacotes:** pacotes Expo/React Native instalam-se com `npx expo install <pkg>`; ferramentas de dev puras (sql.js) com `npm install -D`.
-- **Commits:** só com `npm run verify` verde (a partir da fase 2). Mensagens exatamente como nos passos. Terminar cada mensagem de commit com a linha em branco + `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`. Nunca fazer `git push`. Incluir no commit as alterações aos ficheiros do plano (caixas marcadas).
+- **Commits:** só com `npm run verify` verde (a partir da fase 2). Mensagens exatamente como nos passos. Terminar cada mensagem de commit com a linha em branco + `Co-Authored-By: <modelo que fez o trabalho> <noreply@anthropic.com>` (usar a linha de atribuição indicada pela sessão atual). Nunca fazer `git push`. Incluir no commit as alterações aos ficheiros do plano (caixas marcadas).
 - **Não tocar:** `.git/`, ficheiros fora do repositório exceto os de instalação de ferramentas indicados (`~/.nvm`, `~/.sdkman`, `~/Android/Sdk`, `~/.bashrc` só onde indicado). Nunca mudar o Java default do sdkman (`sdk default`). Nunca usar `sudo` — se for preciso, parar e pedir ao utilizador.
 - **Ler primeiro:** `00-overview.md` (objetivo, decisões), `01-technical.md` (desenho, interfaces, regras de períodos e observações).
 
@@ -41,3 +41,4 @@
 ## Session log
 - (2026-11-28) Plano criado; nada implementado.
 - (2026-11-28) Fase 1: 1.1–1.5 feitas. Ficheiros: `.gitignore`, `.nvmrc`, `scripts/env.sh`, `scripts/check-env.sh`; fora do repo: `~/.nvm` (+3 linhas no `~/.bashrc` pelo instalador do nvm), `~/.sdkman/candidates/java/17.0.21.1+2-tem`, `~/Android/Sdk`. Verificação: `bash scripts/check-env.sh` → 6× OK + WARN adb.exe, exit 0. Desvios: (a) `nvm install` dentro de um pipe não altera o PATH — verificar em comando separado; (b) ids do sdkman agora têm `+build` (`17.0.21.1+2-tem`) — regex do passo 1.3.1 corrigida.
+- (2026-11-28) Fase 2: 2.1–2.3 feitas. Ficheiros: `App.tsx`, `index.ts`, `app.json`, `assets/`, `package.json`, `package-lock.json`, `tsconfig.json`, `eslint.config.js`, `tests/unit/smoke.test.ts`, `README.md`, `.gitignore`. Verificação: `npm run verify` verde (1/1 teste); `expo install --check` atualizado; `gradlew assembleRelease` BUILD SUCCESSFUL (7m53s), `app-release.apk` 70 MB. Desvios: (a) o template trouxe `.claude/settings.json` (ativava um plugin), `AGENTS.md` (Expo Router/EAS, contra o plano) e `LICENSE` do Expo — não copiados; (b) `--save-dev` ignorado pelo `expo install`, movido à mão; (c) RNTL 14: API assíncrona + `test-renderer` (nota no guia da fase 4); (d) TS 6 exige `"types": ["jest"]`. `npm audit`: avisos moderados; em produção só 3, via `minimatch`/`@expo/fingerprint` (ferramenta de build); não correr `audit fix --force`.
