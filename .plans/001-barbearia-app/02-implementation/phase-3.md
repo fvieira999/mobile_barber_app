@@ -128,13 +128,13 @@ Regras: `src/domain/*` NÃO importa `react`, `react-native` nem `expo-*`. Datas 
   Se o teste de mudança de hora falhar com diferença 0: o Jest não está em `TZ=Europe/Lisbon` → correr via `npm test`, não `npx jest`.
 - [x] **3.2.3** `npm run verify` verde → commit `feat(domain): add period ranges and chart buckets`.
 
-### [ ] 3.3 – `stats.ts` e `insights.ts`; commit
-- [ ] **3.3.1** Criar `src/domain/stats.ts` com as assinaturas de `01-technical.md`:
+### [x] 3.3 – `stats.ts` e `insights.ts`; commit
+- [x] **3.3.1** Criar `src/domain/stats.ts` com as assinaturas de `01-technical.md`:
   - `filterByService(sales, 'all')` devolve o mesmo array; senão filtra por `service`.
   - `summarize`: `totalCents` = soma; `count` = length; `averageCents = count ? Math.round(total / count) : 0`.
   - `totalsByService`: objeto com as 3 chaves sempre presentes (0 se não houver).
   - `totalsByBucket`: para cada bucket, soma das vendas com `start <= createdAt < end`.
-- [ ] **3.3.2** Criar `src/domain/insights.ts`:
+- [x] **3.3.2** Criar `src/domain/insights.ts`:
   ```ts
   import { formatCents } from './money';
   import type { Bucket, PeriodKey } from './periods';
@@ -161,7 +161,7 @@ Regras: `src/domain/*` NÃO importa `react`, `react-native` nem `expo-*`. Datas 
      - senão `pct = Math.round((cur - prev) / prev * 100)`:
        `pct > 0` → `"+${pct}% ${face} (${formatCents(prev)})."`; `pct < 0` → `"${pct}% ${face} (${formatCents(prev)})."`; `pct === 0` → `"Igual ${face.replace('face ', '')} (${formatCents(prev)})."` — ex. `"Igual à semana passada (120,00 €)."`, `"Igual a ontem (…)."`
   4. `totals = totalsByBucket(current, buckets)`; se pelo menos 2 buckets têm valor > 0: melhor = maior valor (empate → o primeiro) → `"Melhor ${BUCKET_NOUN[periodKey]}: ${label} (${formatCents(valor)})."` ex. `"Melhor dia: Sáb (80,00 €)."`
-- [ ] **3.3.3** Criar `tests/helpers/sales.ts`:
+- [x] **3.3.3** Criar `tests/helpers/sales.ts`:
   ```ts
   import type { Sale, ServiceType } from '../../src/domain/types';
   let nextId = 1;
@@ -169,8 +169,8 @@ Regras: `src/domain/*` NÃO importa `react`, `react-native` nem `expo-*`. Datas 
     return { id: nextId++, service, amountCents: Math.round(euros * 100), createdAt: at.getTime() };
   }
   ```
-- [ ] **3.3.4** Criar `tests/unit/stats.test.ts`: lista vazia → `{0,0,0}`; 3 vendas (10, 12, 15 €) → total 3700, count 3, média 1233; `filterByService` por cada tipo; `totalsByService` com chaves a 0; `totalsByBucket` respeita limite half-open (venda exatamente em `end` vai para o bucket seguinte).
-- [ ] **3.3.5** Criar `tests/unit/insights.test.ts` (usar `buildBuckets('week', now, null)` com `now` = 28/11/2026). Casos com o texto EXATO:
+- [x] **3.3.4** Criar `tests/unit/stats.test.ts`: lista vazia → `{0,0,0}`; 3 vendas (10, 12, 15 €) → total 3700, count 3, média 1233; `filterByService` por cada tipo; `totalsByService` com chaves a 0; `totalsByBucket` respeita limite half-open (venda exatamente em `end` vai para o bucket seguinte).
+- [x] **3.3.5** Criar `tests/unit/insights.test.ts` (usar `buildBuckets('week', now, null)` com `now` = 28/11/2026). Casos com o texto EXATO:
   - vazio → `["Ainda sem registos neste período."]`
   - hair 30 € (seg) + beard 20 € (sáb), previous = [hair 40 €], filter all → `["Cabelo representa 60% da faturação.", "+25% face à semana passada (40,00 €).", "Melhor dia: Seg (30,00 €)."]`
   - mesmo `current`, previous = [] → contém `"Sem faturação na semana passada."`
@@ -181,7 +181,7 @@ Regras: `src/domain/*` NÃO importa `react`, `react-native` nem `expo-*`. Datas 
   - periodKey `'all'`, previous null → não contém "face".
   - periodKey `'today'`, previous [hair 10 €], current [hair 10 €] → contém `"Igual a ontem (10,00 €)."`
   Verify: `npm test -- tests/unit` → tudo passa.
-- [ ] **3.3.6** `npm run verify` verde → commit `feat(domain): add stats and insights`.
+- [x] **3.3.6** `npm run verify` verde → commit `feat(domain): add stats and insights`.
 
 ### [ ] 3.4 – Esquema SQLite, migração e repositório (sql.js); commit
 - [ ] **3.4.1** Criar `src/db/sqlDb.ts` com `SqlParam` e `SqlDb` de `01-technical.md`.

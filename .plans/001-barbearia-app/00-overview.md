@@ -66,7 +66,7 @@ Resultado: app Expo vazia que compila para APK e corre testes. Concluída quando
 Resultado: toda a lógica de negócio testada. Concluída quando: todos os testes de `tests/unit` e `tests/db` passam.
 - [x] **3.1** [agent] Tipos de domínio e `money.ts` (ler/formatar valores) com testes; commit
 - [x] **3.2** [agent] `periods.ts` (intervalos hoje/semana/mês/ano/tudo, período anterior, barras do gráfico) com testes; commit
-- [ ] **3.3** [agent] `stats.ts` e `insights.ts` (somas, filtros, observações) com testes; commit
+- [x] **3.3** [agent] `stats.ts` e `insights.ts` (somas, filtros, observações) com testes; commit
 - [ ] **3.4** [agent] Esquema SQLite, migração e repositório de vendas, testados com sql.js; commit
 
 ### Fase 4 – Interface
