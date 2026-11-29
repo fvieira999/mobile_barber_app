@@ -183,9 +183,9 @@ Regras: `src/domain/*` NÃO importa `react`, `react-native` nem `expo-*`. Datas 
   Verify: `npm test -- tests/unit` → tudo passa.
 - [x] **3.3.6** `npm run verify` verde → commit `feat(domain): add stats and insights`.
 
-### [ ] 3.4 – Esquema SQLite, migração e repositório (sql.js); commit
-- [ ] **3.4.1** Criar `src/db/sqlDb.ts` com `SqlParam` e `SqlDb` de `01-technical.md`.
-- [ ] **3.4.2** Criar `src/db/migrate.ts`:
+### [x] 3.4 – Esquema SQLite, migração e repositório (sql.js); commit
+- [x] **3.4.1** Criar `src/db/sqlDb.ts` com `SqlParam` e `SqlDb` de `01-technical.md`.
+- [x] **3.4.2** Criar `src/db/migrate.ts`:
   ```ts
   import type { SqlDb } from './sqlDb';
   export const SCHEMA_VERSION = 1;
@@ -211,7 +211,7 @@ Regras: `src/domain/*` NÃO importa `react`, `react-native` nem `expo-*`. Datas 
   }
   ```
   Nunca acrescentar `DROP` nem apagar a BD em caso de erro.
-- [ ] **3.4.3** Criar `src/db/salesRepository.ts`:
+- [x] **3.4.3** Criar `src/db/salesRepository.ts`:
   ```ts
   import type { NewSale, Sale, ServiceType } from '../domain/types';
   import type { SqlDb } from './sqlDb';
@@ -245,7 +245,7 @@ Regras: `src/domain/*` NÃO importa `react`, `react-native` nem `expo-*`. Datas 
   }
   ```
   O repositório NÃO valida valores (a UI valida com `parseAmount`; os `CHECK` do SQL são a última barreira).
-- [ ] **3.4.4** Criar `src/db/openDatabase.ts` (só usado em produção; não testado em Jest):
+- [x] **3.4.4** Criar `src/db/openDatabase.ts` (só usado em produção; não testado em Jest):
   ```ts
   import * as SQLite from 'expo-sqlite';
   import { migrate } from './migrate';
@@ -259,7 +259,7 @@ Regras: `src/domain/*` NÃO importa `react`, `react-native` nem `expo-*`. Datas 
   }
   ```
   Verify: `npm run typecheck` → sem erros (confirma que `SQLiteDatabase` é compatível com `SqlDb`). Se o tipo não for compatível (ex. assinatura de `runAsync`), criar um adaptador pequeno dentro de `openDatabase.ts` que implementa `SqlDb` chamando os métodos do expo-sqlite; NÃO mudar a interface `SqlDb`.
-- [ ] **3.4.5** Criar `tests/helpers/sqljsDb.ts`:
+- [x] **3.4.5** Criar `tests/helpers/sqljsDb.ts`:
   ```ts
   import initSqlJs, { type Database } from 'sql.js';
   import type { SqlDb, SqlParam } from '../../src/db/sqlDb';
@@ -287,7 +287,7 @@ Regras: `src/domain/*` NÃO importa `react`, `react-native` nem `expo-*`. Datas 
     };
   }
   ```
-- [ ] **3.4.6** Criar `tests/db/salesRepository.test.ts` com docblock na 1.ª linha:
+- [x] **3.4.6** Criar `tests/db/salesRepository.test.ts` com docblock na 1.ª linha:
   ```ts
   /** @jest-environment node */
   ```
@@ -303,6 +303,6 @@ Regras: `src/domain/*` NÃO importa `react`, `react-native` nem `expo-*`. Datas 
   - INSERT direto com `amount_cents = 0` ou `service = 'x'` via `db.runAsync` → rejeita (CHECK).
   Verify: `npm test -- tests/db` → todos passam.
   Se `initSqlJs` falhar a encontrar o `.wasm`: passar `initSqlJs({ locateFile: f => require.resolve('sql.js/dist/' + f) })`. Se continuar a falhar, parar e reportar.
-- [ ] **3.4.7** `npm run verify` verde → commit `feat(db): add SQLite schema and sales repository`.
+- [x] **3.4.7** `npm run verify` verde → commit `feat(db): add SQLite schema and sales repository`.
 
 Fase 3 concluída quando: `npm test -- tests/unit tests/db` verde; 4 commits feitos.

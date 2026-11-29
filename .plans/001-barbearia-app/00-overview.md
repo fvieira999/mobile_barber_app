@@ -1,5 +1,5 @@
 # 001 – App Android de registo de vendas para barbeiro
-> Status: in progress  ·  Updated: 2026-11-28
+> Status: in progress  ·  Updated: 2026-11-29
 > Files: 01-technical.md (design) · 02-implementation.md (guia passo a passo)
 > Como usar: pede uma tarefa pelo id ("faz 3.2") ou uma fase ("faz a fase 4"); o executor marca as caixas aqui e no guia.
 
@@ -62,12 +62,12 @@ Resultado: app Expo vazia que compila para APK e corre testes. Concluída quando
 - [x] **2.2** [agent] Jest (jest-expo), Testing Library e scripts `test`/`typecheck`/`lint` configurados, com teste de fumo
 - [x] **2.3** [agent] Primeiro build Android local (`prebuild` + `assembleRelease`) bem-sucedido; commit
 
-### [~] Fase 3 – Domínio e base de dados
+### [x] Fase 3 – Domínio e base de dados
 Resultado: toda a lógica de negócio testada. Concluída quando: todos os testes de `tests/unit` e `tests/db` passam.
 - [x] **3.1** [agent] Tipos de domínio e `money.ts` (ler/formatar valores) com testes; commit
 - [x] **3.2** [agent] `periods.ts` (intervalos hoje/semana/mês/ano/tudo, período anterior, barras do gráfico) com testes; commit
 - [x] **3.3** [agent] `stats.ts` e `insights.ts` (somas, filtros, observações) com testes; commit
-- [ ] **3.4** [agent] Esquema SQLite, migração e repositório de vendas, testados com sql.js; commit
+- [x] **3.4** [agent] Esquema SQLite, migração e repositório de vendas, testados com sql.js; commit
 
 ### Fase 4 – Interface
 Resultado: 3 ecrãs funcionais e testados. Concluída quando: testes de `tests/ui` passam.
@@ -126,3 +126,4 @@ Regra: só se faz commit com `npm run verify` verde (a partir da fase 2). Cada f
 - (2026-11-28) Plano aprovado pelo utilizador; início da fase 1.
 - (2026-11-28) Fase 1 concluída (exceto 1.6, humana): Node v22.23.5, npm 10.9.9, JDK 17.0.21.1+2-tem (default sdkman continua 24.0.2-oracle), Android SDK (platform-tools r37.0.3, build-tools 35.0.0, platform 35). `check-env.sh` → exit 0.
 - (2026-11-28) Fase 2 concluída: Expo 58.1.22, RN 0.88.1, `npm run verify` verde (1 teste), APK release de 70 MB (minSdk 24, targetSdk 36).
+- (2026-11-29) Fase 3 concluída: domínio (`src/domain`) e SQLite (`src/db`), `npm run verify` verde com 71 testes; 4 commits.
