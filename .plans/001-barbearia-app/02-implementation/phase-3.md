@@ -4,9 +4,9 @@ Prerequisitos: fase 2 concluída; `npm run verify` verde.
 Todos os comandos: `cd /home/kiko/personal_projects/mobile_barber_app && source scripts/env.sh && <comando>`.
 Regras: `src/domain/*` NÃO importa `react`, `react-native` nem `expo-*`. Datas de teste fixas; referência: `new Date(2026, 10, 28, 15, 0)` = **sábado 28/11/2026 15:00** (meses em JS começam em 0). Mudanças de hora em Lisboa 2026: 29/03 e 25/10 (domingos).
 
-### [ ] 3.1 – Tipos de domínio e `money.ts`; commit
-- [ ] **3.1.1** Criar `src/domain/types.ts` exatamente com o bloco "src/domain/types.ts" de `01-technical.md` (Interfaces).
-- [ ] **3.1.2** Criar `src/domain/money.ts`:
+### [x] 3.1 – Tipos de domínio e `money.ts`; commit
+- [x] **3.1.1** Criar `src/domain/types.ts` exatamente com o bloco "src/domain/types.ts" de `01-technical.md` (Interfaces).
+- [x] **3.1.2** Criar `src/domain/money.ts`:
   ```ts
   export const MAX_AMOUNT_CENTS = 100_000;
 
@@ -29,7 +29,7 @@ Regras: `src/domain/*` NÃO importa `react`, `react-native` nem `expo-*`. Datas 
     return `${sign}${euros},${dec} €`;
   }
   ```
-- [ ] **3.1.3** Criar `tests/unit/money.test.ts` com `it.each` cobrindo:
+- [x] **3.1.3** Criar `tests/unit/money.test.ts` com `it.each` cobrindo:
   | entrada `parseAmount` | esperado |
   |---|---|
   | `"12"` | 1200 |
@@ -51,7 +51,7 @@ Regras: `src/domain/*` NÃO importa `react`, `react-native` nem `expo-*`. Datas 
   | 100000000 | `"1 000 000,00 €"` |
   | -500 | `"-5,00 €"` |
   Verify: `npm test -- tests/unit/money.test.ts` → todos passam.
-- [ ] **3.1.4** `npm run verify` verde → commit `feat(domain): add service types and money helpers` (com a linha Co-Authored-By, ver Contexto).
+- [x] **3.1.4** `npm run verify` verde → commit `feat(domain): add service types and money helpers` (com a linha Co-Authored-By, ver Contexto).
 
 ### [ ] 3.2 – `periods.ts`; commit
 - [ ] **3.2.1** Criar `src/domain/periods.ts`:

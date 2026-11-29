@@ -62,9 +62,9 @@ Resultado: app Expo vazia que compila para APK e corre testes. Concluída quando
 - [x] **2.2** [agent] Jest (jest-expo), Testing Library e scripts `test`/`typecheck`/`lint` configurados, com teste de fumo
 - [x] **2.3** [agent] Primeiro build Android local (`prebuild` + `assembleRelease`) bem-sucedido; commit
 
-### Fase 3 – Domínio e base de dados
+### [~] Fase 3 – Domínio e base de dados
 Resultado: toda a lógica de negócio testada. Concluída quando: todos os testes de `tests/unit` e `tests/db` passam.
-- [ ] **3.1** [agent] Tipos de domínio e `money.ts` (ler/formatar valores) com testes; commit
+- [x] **3.1** [agent] Tipos de domínio e `money.ts` (ler/formatar valores) com testes; commit
 - [ ] **3.2** [agent] `periods.ts` (intervalos hoje/semana/mês/ano/tudo, período anterior, barras do gráfico) com testes; commit
 - [ ] **3.3** [agent] `stats.ts` e `insights.ts` (somas, filtros, observações) com testes; commit
 - [ ] **3.4** [agent] Esquema SQLite, migração e repositório de vendas, testados com sql.js; commit
