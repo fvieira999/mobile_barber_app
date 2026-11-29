@@ -53,8 +53,8 @@ Regras: `src/domain/*` NÃO importa `react`, `react-native` nem `expo-*`. Datas 
   Verify: `npm test -- tests/unit/money.test.ts` → todos passam.
 - [x] **3.1.4** `npm run verify` verde → commit `feat(domain): add service types and money helpers` (com a linha Co-Authored-By, ver Contexto).
 
-### [ ] 3.2 – `periods.ts`; commit
-- [ ] **3.2.1** Criar `src/domain/periods.ts`:
+### [x] 3.2 – `periods.ts`; commit
+- [x] **3.2.1** Criar `src/domain/periods.ts`:
   ```ts
   export type PeriodKey = 'today' | 'week' | 'month' | 'year' | 'all';
   export interface Range { start: number; end: number }
@@ -107,7 +107,7 @@ Regras: `src/domain/*` NÃO importa `react`, `react-native` nem `expo-*`. Datas 
   }
   ```
   Implementar `buildBuckets` exatamente como descrito nos comentários (último dia do mês: `new Date(y, m + 1, 0).getDate()`).
-- [ ] **3.2.2** Criar `tests/unit/periods.test.ts`. `now = new Date(2026, 10, 28, 15, 0)`. Casos (comparar com `new Date(...).getTime()`):
+- [x] **3.2.2** Criar `tests/unit/periods.test.ts`. `now = new Date(2026, 10, 28, 15, 0)`. Casos (comparar com `new Date(...).getTime()`):
   - `today` → `[28/11 00:00, 29/11 00:00)`; anterior → `[27/11, 28/11)`.
   - `week` → `[seg 23/11, seg 30/11)`; anterior → `[16/11, 23/11)`.
   - `week` com `now` = domingo `new Date(2026, 10, 29, 23, 59)` → mesmo intervalo `[23/11, 30/11)`.
@@ -126,7 +126,7 @@ Regras: `src/domain/*` NÃO importa `react`, `react-native` nem `expo-*`. Datas 
   - Os buckets de cada período são contíguos: `b[i].end === b[i+1].start`, e o 1.º `start`/último `end` coincidem com `getPeriodRange` (exceto `all`).
   Verify: `npm test -- tests/unit/periods.test.ts` → todos passam.
   Se o teste de mudança de hora falhar com diferença 0: o Jest não está em `TZ=Europe/Lisbon` → correr via `npm test`, não `npx jest`.
-- [ ] **3.2.3** `npm run verify` verde → commit `feat(domain): add period ranges and chart buckets`.
+- [x] **3.2.3** `npm run verify` verde → commit `feat(domain): add period ranges and chart buckets`.
 
 ### [ ] 3.3 – `stats.ts` e `insights.ts`; commit
 - [ ] **3.3.1** Criar `src/domain/stats.ts` com as assinaturas de `01-technical.md`:
