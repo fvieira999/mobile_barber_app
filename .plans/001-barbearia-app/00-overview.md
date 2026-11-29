@@ -69,9 +69,9 @@ Resultado: toda a lógica de negócio testada. Concluída quando: todos os teste
 - [x] **3.3** [agent] `stats.ts` e `insights.ts` (somas, filtros, observações) com testes; commit
 - [x] **3.4** [agent] Esquema SQLite, migração e repositório de vendas, testados com sql.js; commit
 
-### Fase 4 – Interface
+### [~] Fase 4 – Interface
 Resultado: 3 ecrãs funcionais e testados. Concluída quando: testes de `tests/ui` passam.
-- [ ] **4.1** [agent] Estrutura da app (provider da BD, barra inferior) e ecrã **Registar** com testes; commit
+- [x] **4.1** [agent] Estrutura da app (provider da BD, barra inferior) e ecrã **Registar** com testes; commit
 - [ ] **4.2** [agent] Ecrã **Dashboard** (filtros, cartões, gráficos, observações) com testes; commit
 - [ ] **4.3** [agent] Ecrã **Histórico** (lista e apagar com confirmação) com testes; commit
 

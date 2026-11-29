@@ -8,7 +8,10 @@ Regras: todo o texto visível em português de Portugal. Sem bibliotecas novas. 
 Foi instalada a `@testing-library/react-native` 14.1.0 (com `test-renderer`; NÃO usar `react-test-renderer`).
 Nesta versão `render`, `rerender`, `unmount` e `fireEvent` / `fireEvent.press` / `fireEvent.changeText` são **assíncronos**:
 usar sempre `await renderWithSales(...)` e `await fireEvent.press(...)`. No teste do duplo toque, disparar os dois
-`press` sem esperar entre eles: `await Promise.all([fireEvent.press(btn), fireEvent.press(btn)])`.
+`press` sem esperar entre eles.
+CORREÇÃO (fase 4): `Promise.all` de dois `press` NÃO funciona (act() sobrepostos, parte o teste seguinte). Além disso,
+`fireEvent.press` espera pela Promise devolvida pelo `onPress`: usar `onPress={() => void onSave()}`. No duplo toque,
+deixar `addSale` pendente, fazer dois `press` seguidos e só depois resolver dentro de `act`.
 O `tsconfig.json` tem `"types": ["jest"]` (TypeScript 6 não inclui tipos globais automaticamente).
 
 ## testIDs (fixos — usados em testes UI e na checklist E2E)
@@ -27,8 +30,8 @@ O `tsconfig.json` tem `"types": ["jest"]` (TypeScript 6 não inclui tipos globai
 | `insights` | lista de observações |
 | `history-list`, `history-item-<id>`, `delete-<id>` | histórico |
 
-### [ ] 4.1 – Estrutura da app e ecrã Registar; commit
-- [ ] **4.1.1** Criar `src/ui/theme.ts`:
+### [x] 4.1 – Estrutura da app e ecrã Registar; commit
+- [x] **4.1.1** Criar `src/ui/theme.ts`:
   ```ts
   export const colors = { bg: '#F5F5F5', card: '#FFFFFF', text: '#1A1A1A', muted: '#666666',
     primary: '#1F6FEB', primaryText: '#FFFFFF', border: '#DDDDDD', danger: '#C62828', success: '#2E7D32',
@@ -36,7 +39,7 @@ O `tsconfig.json` tem `"types": ["jest"]` (TypeScript 6 não inclui tipos globai
   export const font = { body: 16, title: 22, big: 28 };
   export const touch = { minHeight: 56 };
   ```
-- [ ] **4.1.2** Criar `src/state/SalesContext.tsx`:
+- [x] **4.1.2** Criar `src/state/SalesContext.tsx`:
   ```tsx
   import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
   import type { SalesRepository } from '../db/salesRepository';
@@ -61,9 +64,9 @@ O `tsconfig.json` tem `"types": ["jest"]` (TypeScript 6 não inclui tipos globai
   export function useSales(): SalesState { const v = useContext(Ctx); if (!v) throw new Error('useSales outside SalesProvider'); return v; }
   ```
   Completar os dois `return` comentados com componentes RN simples (`View`, `Text`, `Pressable`, `ActivityIndicator`).
-- [ ] **4.1.3** Criar `src/ui/components/Chip.tsx`: `Chip({ label, selected, onPress, testID })` — `Pressable` com `accessibilityRole="button"`, `accessibilityState={{ selected }}`, fundo `colors.primary` quando selecionado, `minHeight: 44`, `borderRadius: 22`, `paddingHorizontal: 16`.
-- [ ] **4.1.4** Criar `src/ui/AppShell.tsx`: estado `tab: 'register' | 'dashboard' | 'history'` (default `'register'`); conteúdo ocupa `flex: 1`; barra inferior com 3 `Pressable` iguais (`flex: 1`, `minHeight: touch.minHeight`), rótulos **Registar**, **Resumo**, **Histórico**, testIDs `tab-register`/`tab-dashboard`/`tab-history`, `accessibilityState={{ selected }}`; o separador ativo tem texto/borda `colors.primary`. Renderiza `RegisterScreen`, `DashboardScreen` ou `HistoryScreen` (criar já os dois últimos como placeholders `<Text>Em breve</Text>`).
-- [ ] **4.1.5** Substituir `App.tsx`:
+- [x] **4.1.3** Criar `src/ui/components/Chip.tsx`: `Chip({ label, selected, onPress, testID })` — `Pressable` com `accessibilityRole="button"`, `accessibilityState={{ selected }}`, fundo `colors.primary` quando selecionado, `minHeight: 44`, `borderRadius: 22`, `paddingHorizontal: 16`.
+- [x] **4.1.4** Criar `src/ui/AppShell.tsx`: estado `tab: 'register' | 'dashboard' | 'history'` (default `'register'`); conteúdo ocupa `flex: 1`; barra inferior com 3 `Pressable` iguais (`flex: 1`, `minHeight: touch.minHeight`), rótulos **Registar**, **Resumo**, **Histórico**, testIDs `tab-register`/`tab-dashboard`/`tab-history`, `accessibilityState={{ selected }}`; o separador ativo tem texto/borda `colors.primary`. Renderiza `RegisterScreen`, `DashboardScreen` ou `HistoryScreen` (criar já os dois últimos como placeholders `<Text>Em breve</Text>`).
+- [x] **4.1.5** Substituir `App.tsx`:
   ```tsx
   import { StatusBar } from 'expo-status-bar';
   import { openSalesRepository } from './src/db/openDatabase';
@@ -75,7 +78,7 @@ O `tsconfig.json` tem `"types": ["jest"]` (TypeScript 6 não inclui tipos globai
   }
   ```
   `openSalesRepository` é uma função de módulo (referência estável) — não passar uma arrow function inline (re-dispararia o `useEffect`).
-- [ ] **4.1.6** Criar `src/ui/screens/RegisterScreen.tsx`:
+- [x] **4.1.6** Criar `src/ui/screens/RegisterScreen.tsx`:
   - Título "Novo registo" (`font.title`).
   - 3 botões de serviço em coluna (largura total, `minHeight: 64`, `font.big`-ish 20): `SERVICE_LABELS`; selecionado → fundo da cor do serviço (`colors[service]`) e texto branco; testIDs `service-<tipo>`; `accessibilityState={{ selected }}`.
   - Rótulo "Valor pago (€)"; `TextInput` testID `amount-input`, `keyboardType="decimal-pad"`, `placeholder="0,00"`, `font.big`, centrado.
@@ -100,7 +103,7 @@ O `tsconfig.json` tem `"types": ["jest"]` (TypeScript 6 não inclui tipos globai
     ```
     Mensagem `ok` a verde com testID `save-feedback`; desaparece quando o utilizador começa outro registo (mudar serviço ou valor).
   - Envolver em `ScrollView` com `keyboardShouldPersistTaps="handled"`.
-- [ ] **4.1.7** Criar `tests/helpers/fakeRepository.ts`:
+- [x] **4.1.7** Criar `tests/helpers/fakeRepository.ts`:
   ```ts
   import type { SalesRepository } from '../../src/db/salesRepository';
   import type { NewSale, Sale } from '../../src/domain/types';
@@ -118,7 +121,7 @@ O `tsconfig.json` tem `"types": ["jest"]` (TypeScript 6 não inclui tipos globai
     };
   }
   ```
-- [ ] **4.1.8** Criar `tests/helpers/renderWithSales.tsx`:
+- [x] **4.1.8** Criar `tests/helpers/renderWithSales.tsx`:
   ```tsx
   import { render } from '@testing-library/react-native';
   import type { SalesRepository } from '../../src/db/salesRepository';
@@ -130,16 +133,16 @@ O `tsconfig.json` tem `"types": ["jest"]` (TypeScript 6 não inclui tipos globai
   }
   ```
   Nos testes, esperar pelo carregamento com `await screen.findByTestId(...)`.
-- [ ] **4.1.9** Criar `tests/ui/RegisterScreen.test.tsx` (usar `screen`, `fireEvent`, `waitFor`; `jest.useFakeTimers` NÃO é necessário):
+- [x] **4.1.9** Criar `tests/ui/RegisterScreen.test.tsx` (usar `screen`, `fireEvent`, `waitFor`; `jest.useFakeTimers` NÃO é necessário):
   - Botão Guardar desativado no início (`expect(btn).toBeDisabled()`).
   - Escolher `service-hair` + escrever `12,50` + Guardar → `repo.addSale` chamado 1× com `{ service: 'hair', amountCents: 1250, createdAt: expect.any(Number) }`; aparece `"Registado: Cabelo · 12,50 €"`; campo volta a `""`.
   - Atalho `quick-1500` preenche `amount-input` com `"15"`.
   - Escrever `abc` → mostra `"Valor inválido (0,01 € a 1000 €)"` e Guardar desativado.
   - Dois `fireEvent.press` seguidos em Guardar → `addSale` chamado 1×.
   - `addSale` rejeita (`mockRejectedValueOnce`) → mostra `"Não foi possível guardar. Tente de novo."` e o valor escrito mantém-se.
-- [ ] **4.1.10** Criar `tests/ui/AppShell.test.tsx`: abre em Registar (vê "Novo registo"); carregar em `tab-dashboard` muda de ecrã; `SalesProvider` com `load` que rejeita mostra "Erro ao abrir a base de dados" e "Tentar de novo".
+- [x] **4.1.10** Criar `tests/ui/AppShell.test.tsx`: abre em Registar (vê "Novo registo"); carregar em `tab-dashboard` muda de ecrã; `SalesProvider` com `load` que rejeita mostra "Erro ao abrir a base de dados" e "Tentar de novo".
   Verify: `npm test -- tests/ui` → passam. Se o Jest se queixar de matchers (`toBeDisabled`), confirmar que a versão de `@testing-library/react-native` é ≥ 12.4 (matchers incluídos) e registar os matchers: `"setupFilesAfterEnv": ["@testing-library/react-native/extend-expect"]` à config `jest` (só se necessário).
-- [ ] **4.1.11** `npm run verify` verde → commit `feat(ui): add app shell and register screen`.
+- [x] **4.1.11** `npm run verify` verde → commit `feat(ui): add app shell and register screen`.
 
 ### [ ] 4.2 – Ecrã Dashboard; commit
 - [ ] **4.2.1** Criar `src/ui/components/StatCard.tsx`: `StatCard({ label, value, testID })` — cartão branco, `label` em `colors.muted` 14, `value` (`Text` com o `testID`) em `font.title` negrito; 3 lado a lado (`flex: 1`).
