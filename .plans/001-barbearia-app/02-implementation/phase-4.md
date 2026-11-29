@@ -181,9 +181,9 @@ O `tsconfig.json` tem `"types": ["jest"]` (TypeScript 6 não inclui tipos globai
   Se os fake timers bloquearem as promises: trocar para `jest.spyOn(Date, 'now')` + injetar `now` via prop opcional `now?: () => Date` no `DashboardScreen` (default `() => new Date()`) e passar a data fixa nos testes. Esta é a única alteração de desenho permitida aqui.
 - [x] **4.2.5** `npm run verify` verde → commit `feat(ui): add dashboard screen`.
 
-### [ ] 4.3 – Ecrã Histórico; commit
-- [ ] **4.3.1** Criar `src/domain/dates.ts` (puro) com `formatDateTime(ms: number): string` → `"28/11 14:32"` (dia/mês com 2 dígitos, hora:min 24h, hora local) e testar em `tests/unit/dates.test.ts` (`new Date(2026, 0, 5, 9, 7)` → `"05/01 09:07"`).
-- [ ] **4.3.2** Criar `src/ui/screens/HistoryScreen.tsx`:
+### [x] 4.3 – Ecrã Histórico; commit
+- [x] **4.3.1** Criar `src/domain/dates.ts` (puro) com `formatDateTime(ms: number): string` → `"28/11 14:32"` (dia/mês com 2 dígitos, hora:min 24h, hora local) e testar em `tests/unit/dates.test.ts` (`new Date(2026, 0, 5, 9, 7)` → `"05/01 09:07"`).
+- [x] **4.3.2** Criar `src/ui/screens/HistoryScreen.tsx`:
   - Título "Histórico" + subtítulo "Últimos 100 registos".
   - `FlatList` testID `history-list` com `repo.listRecent(100)`, recarrega quando `revision` muda.
   - Cada item (testID `history-item-<id>`): à esquerda `formatDateTime(createdAt)` e `SERVICE_LABELS[service]`; à direita `formatCents(amountCents)` e botão "Apagar" (testID `delete-<id>`, cor `colors.danger`, `minHeight: 44`).
@@ -196,12 +196,12 @@ O `tsconfig.json` tem `"types": ["jest"]` (TypeScript 6 não inclui tipos globai
     ```
     Em erro ao apagar: `Alert.alert('Erro', 'Não foi possível apagar.')`.
   - Lista vazia: "Ainda não há registos."
-- [ ] **4.3.3** Criar `tests/ui/HistoryScreen.test.tsx` (`jest.spyOn(Alert, 'alert')`):
+- [x] **4.3.3** Criar `tests/ui/HistoryScreen.test.tsx` (`jest.spyOn(Alert, 'alert')`):
   - Mostra os itens mais recentes primeiro, com `"Cabelo"` e `"12,00 €"`.
   - Carregar `delete-<id>` chama `Alert.alert` com título `'Apagar registo?'`; executar o `onPress` do botão "Apagar" (3.º argumento, índice 1) → `repo.deleteSale` chamado com o id e o item desaparece.
   - Botão "Cancelar" → `deleteSale` não chamado.
   - Repo vazio → `"Ainda não há registos."`.
-- [ ] **4.3.4** Teste de integração em `tests/ui/AppFlow.test.tsx`: com `createFakeRepository()`, renderizar `<AppShell />` via `renderWithSales`; registar Cabelo 12 € → ir a `tab-dashboard` (período Hoje) → `stat-total` = `"12,00 €"` → ir a `tab-history` → item visível → apagar → voltar a Resumo → `"0,00 €"`.
-- [ ] **4.3.5** `npm run verify` verde → commit `feat(ui): add history screen`.
+- [x] **4.3.4** Teste de integração em `tests/ui/AppFlow.test.tsx`: com `createFakeRepository()`, renderizar `<AppShell />` via `renderWithSales`; registar Cabelo 12 € → ir a `tab-dashboard` (período Hoje) → `stat-total` = `"12,00 €"` → ir a `tab-history` → item visível → apagar → voltar a Resumo → `"0,00 €"`.
+- [x] **4.3.5** `npm run verify` verde → commit `feat(ui): add history screen`.
 
 Fase 4 concluída quando: `npm test` verde (unit + db + ui); 3 commits feitos.

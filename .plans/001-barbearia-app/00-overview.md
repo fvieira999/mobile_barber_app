@@ -44,6 +44,8 @@ Uma app Android, 100% gratuita e offline, onde o barbeiro regista cada serviço 
 - Nenhuma bloqueante. (Futuro: backup/exportação dos dados — desinstalar a app apaga os dados.)
 - (2026-11-28, não bloqueante) O `prebuild` avisa que `userInterfaceStyle: light` só tem efeito no Android com `expo-system-ui` (não listado no plano; não instalado). Opções: (a) deixar assim, os ecrãs usam cores explícitas — validar na fase 6 com o telemóvel em modo escuro (recomendado); (b) instalar `expo-system-ui`.
 - (2026-11-28, não bloqueante) O APK do template pede `INTERNET`, `SYSTEM_ALERT_WINDOW`, `VIBRATE` e armazenamento (≤ API 32), que a app não precisa. Opções: (a) deixar; (b) remover com `android.blockedPermissions` em `app.json` antes do E2E (recomendado, mudança pequena).
+- (2026-11-29, decidir antes do APK da fase 5) **Margem inferior em edge-to-edge:** o projeto tem `edgeToEdgeEnabled=true` (targetSdk 36) e o `AppShell` só compensa a barra de cima (`StatusBar.currentHeight`, como manda o guia). A barra de separadores pode ficar por baixo da barra de navegação do Android (não verificado em dispositivo). Opções: (a) `npx expo install react-native-safe-area-context` e usar as margens seguras no `AppShell` — biblioteca nova, mudança pequena (recomendado); (b) margem fixa em baixo — frágil entre telemóveis; (c) esperar pela fase 6.
+- (2026-11-29, não bloqueante) **Contraste do botão Barba selecionado:** texto branco sobre `#F59E0B` tem contraste baixo (~2:1), contra o requisito de alto contraste. Opções: (a) escurecer `colors.beard` para `#B45309` (~5:1) (recomendado); (b) manter.
 
 ## Fases
 
@@ -69,11 +71,11 @@ Resultado: toda a lógica de negócio testada. Concluída quando: todos os teste
 - [x] **3.3** [agent] `stats.ts` e `insights.ts` (somas, filtros, observações) com testes; commit
 - [x] **3.4** [agent] Esquema SQLite, migração e repositório de vendas, testados com sql.js; commit
 
-### [~] Fase 4 – Interface
+### [x] Fase 4 – Interface
 Resultado: 3 ecrãs funcionais e testados. Concluída quando: testes de `tests/ui` passam.
 - [x] **4.1** [agent] Estrutura da app (provider da BD, barra inferior) e ecrã **Registar** com testes; commit
 - [x] **4.2** [agent] Ecrã **Dashboard** (filtros, cartões, gráficos, observações) com testes; commit
-- [ ] **4.3** [agent] Ecrã **Histórico** (lista e apagar com confirmação) com testes; commit
+- [x] **4.3** [agent] Ecrã **Histórico** (lista e apagar com confirmação) com testes; commit
 
 ### Fase 5 – Versão inicial verificada
 Resultado: versão inicial com todos os testes unitários verdes e APK pronto. Concluída quando: `npm run verify` passa e o APK existe.
@@ -127,3 +129,4 @@ Regra: só se faz commit com `npm run verify` verde (a partir da fase 2). Cada f
 - (2026-11-28) Fase 1 concluída (exceto 1.6, humana): Node v22.23.5, npm 10.9.9, JDK 17.0.21.1+2-tem (default sdkman continua 24.0.2-oracle), Android SDK (platform-tools r37.0.3, build-tools 35.0.0, platform 35). `check-env.sh` → exit 0.
 - (2026-11-28) Fase 2 concluída: Expo 58.1.22, RN 0.88.1, `npm run verify` verde (1 teste), APK release de 70 MB (minSdk 24, targetSdk 36).
 - (2026-11-29) Fase 3 concluída: domínio (`src/domain`) e SQLite (`src/db`), `npm run verify` verde com 71 testes; 4 commits.
+- (2026-11-29) Fase 4 concluída: ecrãs Registar, Resumo e Histórico; `npm run verify` verde com 98 testes; `expo export` para Android compila; 3 commits.
