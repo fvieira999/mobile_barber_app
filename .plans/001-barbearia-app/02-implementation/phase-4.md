@@ -144,9 +144,9 @@ O `tsconfig.json` tem `"types": ["jest"]` (TypeScript 6 não inclui tipos globai
   Verify: `npm test -- tests/ui` → passam. Se o Jest se queixar de matchers (`toBeDisabled`), confirmar que a versão de `@testing-library/react-native` é ≥ 12.4 (matchers incluídos) e registar os matchers: `"setupFilesAfterEnv": ["@testing-library/react-native/extend-expect"]` à config `jest` (só se necessário).
 - [x] **4.1.11** `npm run verify` verde → commit `feat(ui): add app shell and register screen`.
 
-### [ ] 4.2 – Ecrã Dashboard; commit
-- [ ] **4.2.1** Criar `src/ui/components/StatCard.tsx`: `StatCard({ label, value, testID })` — cartão branco, `label` em `colors.muted` 14, `value` (`Text` com o `testID`) em `font.title` negrito; 3 lado a lado (`flex: 1`).
-- [ ] **4.2.2** Criar `src/ui/components/BarChart.tsx`:
+### [x] 4.2 – Ecrã Dashboard; commit
+- [x] **4.2.1** Criar `src/ui/components/StatCard.tsx`: `StatCard({ label, value, testID })` — cartão branco, `label` em `colors.muted` 14, `value` (`Text` com o `testID`) em `font.title` negrito; 3 lado a lado (`flex: 1`).
+- [x] **4.2.2** Criar `src/ui/components/BarChart.tsx`:
   ```tsx
   export interface BarDatum { label: string; valueCents: number; color?: string }
   export function BarChart({ title, data, testID }: { title: string; data: BarDatum[]; testID: string }) { … }
@@ -154,7 +154,7 @@ O `tsconfig.json` tem `"types": ["jest"]` (TypeScript 6 não inclui tipos globai
   - Barras horizontais: por linha, rótulo à esquerda (largura fixa 64), barra (`height: 20`, `borderRadius: 4`, largura `${max ? Math.round(v / max * 100) : 0}%` dentro de um contentor `flex: 1`), valor `formatCents(v)` à direita.
   - Valor 0 → barra com largura 0 mas linha visível. Se `max === 0`, mostrar "Sem dados" em vez das barras.
   - `accessibilityLabel` por linha: `"${label}: ${formatCents(v)}"`.
-- [ ] **4.2.3** Criar `src/ui/screens/DashboardScreen.tsx`:
+- [x] **4.2.3** Criar `src/ui/screens/DashboardScreen.tsx`:
   - Estado: `period: PeriodKey = 'week'`, `filter: ServiceFilter = 'all'`, `data` com `{ current: Sale[]; previous: Sale[] | null; firstSaleAt: number | null }`.
   - Carregar em `useEffect` dependente de `[period, revision, repo]`:
     ```ts
@@ -171,7 +171,7 @@ O `tsconfig.json` tem `"types": ["jest"]` (TypeScript 6 não inclui tipos globai
   - Derivados (`useMemo`): `cur = filterByService(current, filter)`, `prev = previous && filterByService(previous, filter)`, `summary = summarize(cur)`, `buckets = buildBuckets(period, now, firstSaleAt)`, `insights = buildInsights({ periodKey: period, filter, current: cur, previous: prev, buckets })`.
   - Layout (`ScrollView`): título "Resumo"; linha horizontal de chips de período (`PERIOD_KEYS`, `PERIOD_LABELS`, testIDs `period-<key>`); linha de chips de serviço ("Todos" + `SERVICE_LABELS`, testIDs `filter-<x>`); 3 `StatCard`: "Total" `formatCents(summary.totalCents)` (`stat-total`), "Clientes" `String(summary.count)` (`stat-count`), "Média" `formatCents(summary.averageCents)` (`stat-average`); `BarChart` "Por serviço" (`chart-services`) com os 3 serviços e cores do tema — só se `filter === 'all'`; `BarChart` "Evolução" (`chart-evolution`) com `buckets.map((b, i) => ({ label: b.label, valueCents: totalsByBucket(cur, buckets)[i] }))` — só se `buckets.length > 0`; secção "Observações" (`View` testID `insights`) com cada frase num `Text` precedido de "• ".
   - Enquanto carrega pela 1.ª vez: `ActivityIndicator`. Erro de leitura: texto "Não foi possível carregar os dados."
-- [ ] **4.2.4** Criar `tests/ui/DashboardScreen.test.tsx`. Usar `jest.useFakeTimers({ now: new Date(2026, 10, 28, 15, 0), doNotFake: ['nextTick', 'setImmediate'] })` e `jest.useRealTimers()` no `afterEach`. Dados: hair 30 € seg 23/11, beard 20 € sáb 28/11, hair_beard 25 € em 10/11 (fora da semana), hair 40 € em 18/11 (semana passada).
+- [x] **4.2.4** Criar `tests/ui/DashboardScreen.test.tsx`. Usar `jest.useFakeTimers({ now: new Date(2026, 10, 28, 15, 0), doNotFake: ['nextTick', 'setImmediate'] })` e `jest.useRealTimers()` no `afterEach`. Dados: hair 30 € seg 23/11, beard 20 € sáb 28/11, hair_beard 25 € em 10/11 (fora da semana), hair 40 € em 18/11 (semana passada).
   - Por omissão (Semana, Todos): `stat-total` = `"50,00 €"`, `stat-count` = `"2"`, `stat-average` = `"25,00 €"`; observações contêm `"+25% face à semana passada (40,00 €)."`.
   - `period-month` → `stat-total` = `"115,00 €"`, `stat-count` = `"4"`.
   - `filter-beard` (semana) → `stat-total` = `"20,00 €"`; `chart-services` não existe (`queryByTestId` → null).
@@ -179,7 +179,7 @@ O `tsconfig.json` tem `"types": ["jest"]` (TypeScript 6 não inclui tipos globai
   - Repo vazio → `"Ainda sem registos neste período."` e `stat-total` = `"0,00 €"`.
   Verify: `npm test -- tests/ui/DashboardScreen.test.tsx` → passam.
   Se os fake timers bloquearem as promises: trocar para `jest.spyOn(Date, 'now')` + injetar `now` via prop opcional `now?: () => Date` no `DashboardScreen` (default `() => new Date()`) e passar a data fixa nos testes. Esta é a única alteração de desenho permitida aqui.
-- [ ] **4.2.5** `npm run verify` verde → commit `feat(ui): add dashboard screen`.
+- [x] **4.2.5** `npm run verify` verde → commit `feat(ui): add dashboard screen`.
 
 ### [ ] 4.3 – Ecrã Histórico; commit
 - [ ] **4.3.1** Criar `src/domain/dates.ts` (puro) com `formatDateTime(ms: number): string` → `"28/11 14:32"` (dia/mês com 2 dígitos, hora:min 24h, hora local) e testar em `tests/unit/dates.test.ts` (`new Date(2026, 0, 5, 9, 7)` → `"05/01 09:07"`).
